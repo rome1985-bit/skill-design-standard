@@ -1,0 +1,7 @@
+interface:
+  display_name: "Skill Design Standard"
+  short_description: "制定和评审 Agent Skill 的工程化交付标准"
+  default_prompt: "Use $skill-design-standard to create or review a Codex skill against the shared engineering standard."
+
+policy:
+  allow_implicit_invocation: true

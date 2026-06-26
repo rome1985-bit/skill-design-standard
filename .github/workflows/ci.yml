@@ -1,0 +1,15 @@
+﻿name: lint
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check file structure
+        run: |
+          test -f SKILL.md || { echo "Missing SKILL.md"; exit 1; }
+          test -f README.md || { echo "Missing README.md"; exit 1; }
+          test -f LICENSE || { echo "Missing LICENSE"; exit 1; }
+          test -d templates || { echo "Missing templates/"; exit 1; }
+          test -d examples || { echo "Missing examples/"; exit 1; }
+          echo "All required files present"
